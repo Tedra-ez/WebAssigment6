@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Destinations — Travel Guide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+<header class="border-bottom sticky-top bg-body">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">✈️ Travel Guide</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="itineraries.html">Itineraries</a></li>
+          <li class="nav-item"><a class="nav-link" href="tips.html">Tips</a></li>
+        </ul>
+        <button id="themeToggle" class="btn btn-outline-secondary ms-lg-3">Toggle Theme</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main class="py-4">
+
+<section class="container">
+  <div class="p-4 p-lg-5 rounded-3 hero bg-light">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold mb-2">Explore Top Destinations</h1>
+        <p class="lead mb-3">Search, filter, and save places you love. Built with arrays, loops, events, and DOM updates.</p>
+        <div class="d-flex gap-2 flex-wrap">
+          <input id="searchInput" class="form-control" placeholder="Search cities or countries…" />
+          <select id="regionSelect" class="form-select" style="max-width:200px;">
+            <option value="all">All Regions</option>
+            <option>Europe</option>
+            <option>Asia</option>
+            <option>Americas</option>
+            <option>Africa</option>
+            <option>Oceania</option>
+          </select>
+          <select id="sortSelect" class="form-select" style="max-width:200px;">
+            <option value="default">Sort</option>
+            <option value="rating-desc">Rating ↓</option>
+            <option value="price-asc">Budget ↑</option>
+          </select>
+          <button id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+        <p class="small opacity-75 mt-2">Events: keyup (search), change (filters), click (reset/cards/theme).</p>
+      </div>
+      <div class="col-lg-5 text-center">
+        <img class="img-fluid rounded shadow-sm float-bob" src="https://picsum.photos/seed/travelhero/640/360" alt="travel">
+      </div>
+    </div>
+  </div>
+
+  <h2 class="h4 mt-4">Destinations</h2>
+  <div id="destGrid" class="row g-3"></div>
+</section>
+
+<!-- Destination Modal -->
+<div class="modal fade" id="destModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Destination</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" class="img-fluid rounded mb-3" alt="destination">
+        <p id="modalDesc" class="mb-1"></p>
+        <p class="mb-1">Region: <span id="modalRegion"></span></p>
+        <p class="mb-1">Avg Budget/Day: $<span id="modalBudget"></span></p>
+        <p class="mb-1">Rating: <span id="modalRating"></span> ⭐</p>
+      </div>
+      <div class="modal-footer">
+        <button id="favBtn" class="btn btn-primary">Add to Favorites</button>
+        <a id="planBtn" href="itineraries.html" class="btn btn-outline-success">Plan Trip</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer class="border-top py-3">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+    <small id="year"></small>
+    <small class="opacity-75">Team: <span id="teamNames">Yskak Zhanibek · Teammate 2 · Teammate 3</span></small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
